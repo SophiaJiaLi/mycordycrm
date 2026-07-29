@@ -10,6 +10,7 @@
     "build": "vue-tsc --noEmit && vite build --config ./config/vite.config.prod.ts",
     "build:local": "vue-tsc --noEmit &&  vite build --config ./config/vite.config.prod.ts --mode development",
     "build:localProd": "vue-tsc --noEmit &&  vite build --config ./config/vite.config.prod.ts --mode localProd",
+    "test:locale": "node --test src/locale/localeMigration.test.mjs",
     "type:check": "vue-tsc --noEmit --skipLibCheck -p tsconfig.json",
     "lint-staged": "npx lint-staged",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix",

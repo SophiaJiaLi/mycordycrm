@@ -14,6 +14,7 @@ import useLocale from '@lib/shared/locale/useLocale';
 
 import App from './App.vue';
 import directive from './directive/index';
+import { completeMobileLocaleMigration, prepareMobileLocaleMigration } from './locale/localeMigration.mjs';
 
 // eslint-disable-next-line import/no-unresolved
 import 'virtual:svg-icons-register';
@@ -24,8 +25,10 @@ async function setupApp() {
   const app = createApp(App);
 
   app.use(store);
+  const localeMigration = prepareMobileLocaleMigration(localStorage);
   // 注册国际化，需要异步阻塞，确保语言包加载完毕
   await setupI18n(app);
+  completeMobileLocaleMigration(localStorage, localeMigration);
 
   // 获取默认语言
   const localLocale = localStorage.getItem('CRM-locale');
