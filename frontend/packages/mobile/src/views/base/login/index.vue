@@ -101,6 +101,10 @@
       await formRef.value?.validate();
       loading.value = true;
       await logout();
+      // Logout/navigation cancels pending requests, including the public-key
+      // request started on mount. Refresh it before encrypting credentials so
+      // the mobile login always uses the key owned by the current backend.
+      await appStore.initPublicKey();
 
       await userStore.login({
         username: encrypted(userInfo.value.username) || '',

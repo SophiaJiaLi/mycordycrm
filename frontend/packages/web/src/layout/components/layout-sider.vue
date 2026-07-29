@@ -38,7 +38,7 @@
       <div class="flex flex-col items-start p-[8px]">
         <n-dropdown
           class="personal-dropdown"
-          trigger="hover"
+          trigger="click"
           placement="right-end"
           :options="personalMenuOptions"
           @select="personalMenuChange"

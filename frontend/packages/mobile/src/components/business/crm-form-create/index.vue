@@ -1,5 +1,6 @@
 <template>
   <CrmPageWrapper :title="formCreateTitle">
+    <VisitEvidenceDemo v-if="route.query.visitDemo === 'Y'" />
     <van-form ref="formRef" class="crm-form" required="auto">
       <van-cell-group inset>
         <template v-for="item in mobileFieldList" :key="item.id">
@@ -52,6 +53,7 @@
 
   import CrmPageWrapper from '@/components/pure/crm-page-wrapper/index.vue';
   import CrmFormCreateComponents from '@/components/business/crm-form-create/components';
+  import VisitEvidenceDemo from '@/components/business/crm-form-create/visitEvidenceDemo.vue';
 
   import { checkRepeat } from '@/api/modules';
   import useFormCreateApi from '@/hooks/useFormCreateApi';

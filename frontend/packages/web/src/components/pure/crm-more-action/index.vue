@@ -31,7 +31,6 @@
 
 <script setup lang="ts">
   import { computed, ref, useSlots, watch } from 'vue';
-  import type { HTMLAttributes } from 'vue';
   import {
     DropdownGroupOption,
     DropdownOption,
@@ -48,6 +47,7 @@
   import { hasAllPermission, hasAnyPermission } from '@/utils/permission';
 
   import type { ActionsItem } from './type';
+  import type { HTMLAttributes } from 'vue';
 
   const slots = useSlots();
   const props = withDefaults(

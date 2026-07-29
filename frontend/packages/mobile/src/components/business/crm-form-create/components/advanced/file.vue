@@ -33,17 +33,18 @@
 </template>
 
 <script setup lang="ts">
-  import { FieldRule, showToast, UploaderFileListItem } from 'vant';
+  import { showToast } from 'vant';
+  import type { FieldRule, UploaderFileListItem } from 'vant';
 
   import { PreviewAttachmentUrl } from '@lib/shared/api/requrls/system/module';
   import { useI18n } from '@lib/shared/hooks/useI18n';
-  import { Result } from '@lib/shared/types/axios';
+  import type { Result } from '@lib/shared/types/axios';
 
   import CrmIconFont from '@/components/pure/crm-icon-font/index.vue';
 
   import { uploadTempAttachment } from '@/api/modules';
 
-  import { FormCreateField } from '@cordys/web/src/components/business/crm-form-create/types';
+  import type { FormCreateField } from '@cordys/web/src/components/business/crm-form-create/types';
 
   const props = defineProps<{
     fieldConfig: FormCreateField;

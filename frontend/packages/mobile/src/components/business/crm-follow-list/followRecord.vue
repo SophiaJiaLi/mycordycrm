@@ -2,6 +2,16 @@
   <div class="flex h-full flex-col overflow-hidden bg-[var(--text-n9)]">
     <div class="top-bar">
       <van-button v-if="!props.readonly" plain icon="plus" type="primary" size="small" @click="goCreate"> </van-button>
+      <van-button
+        v-if="!props.readonly"
+        plain
+        type="primary"
+        size="small"
+        class="visit-demo-button"
+        @click="goVisitDemo"
+      >
+        客户拜访 Demo
+      </van-button>
       <van-search
         v-model="keyword"
         shape="round"
@@ -37,6 +47,7 @@
 </template>
 
 <script setup lang="ts">
+  import { useRouter } from 'vue-router';
   import { showSuccessToast } from 'vant';
 
   import { useI18n } from '@lib/shared/hooks/useI18n';
@@ -46,6 +57,7 @@
   import listItem from './components/listItem.vue';
 
   import { followRecordApiMap, RecordEnumType } from '@/config/follow';
+  import { CommonRouteEnum } from '@/enums/routeEnum';
 
   import useFollowApi from './useFollowApi';
 
@@ -57,6 +69,7 @@
   }>();
 
   const { t } = useI18n();
+  const router = useRouter();
   const keyword = ref('');
 
   const crmListRef = ref<InstanceType<typeof CrmList>>();
@@ -86,9 +99,26 @@
     });
   }
 
+  function goVisitDemo() {
+    router.push({
+      name: CommonRouteEnum.FORM_CREATE,
+      query: {
+        formKey: props.type,
+        id: props.sourceId,
+        initialSourceName: props.initialSourceName,
+        visitDemo: 'Y',
+      },
+    });
+  }
+
   defineExpose({
     loadList,
   });
 </script>
 
-<style lang="less" scoped></style>
+<style lang="less" scoped>
+  .visit-demo-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+</style>

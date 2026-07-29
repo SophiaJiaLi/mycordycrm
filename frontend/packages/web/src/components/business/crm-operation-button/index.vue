@@ -12,6 +12,7 @@
       <CrmMoreAction
         :options="props.moreList"
         placement="bottom"
+        trigger="click"
         @pop-cancel="emit('cancel')"
         @pop-update="(key: string, show: boolean) => emit('popUpdate', key, show)"
         @pop-select="handleSelect"
